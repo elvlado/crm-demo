@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'" />
+  <title>CRM Demo - Gesti?n</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="loginView" class="login-view">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-icon large">D</div>
+        <div>
+          <div class="login-title">CRM Demo</div>
+          <div class="login-sub">Acceso a la demo del sistema</div>
+        </div>
+      </div>
+      <form id="loginForm" class="login-form">
+        <div class="form-group">
+          <label class="form-label" for="loginUser">Usuario</label>
+          <input id="loginUser" class="input" autocomplete="username" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="loginPass">Contraseña</label>
+          <input id="loginPass" class="input" type="password" autocomplete="current-password" placeholder="••••••••" required />
+        </div>
+        <div id="loginError" class="form-error" aria-live="polite"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="loginBtn">Ingresar</button>
+      </form>
+      <p class="login-note">Demo interactiva: los datos se guardan solo en tu navegador. <strong>Usuario:</strong> admin &nbsp; <strong>Contrase?a:</strong> buffet2026</p>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-icon">D</div>
+          <span>CRM Demo</span>
+        </div>
+        <ul class="nav-list" id="sidebarNav">
+          <li class="nav-item active" data-view="resumen">
+            <div class="nav-item-left">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Resumen</span>
+            </div>
+          </li>
+          <li class="nav-item" data-view="pedidos">
+            <div class="nav-item-left">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span>Pedidos</span>
+            </div>
+          </li>
+          <li class="nav-item" data-view="stock">
+            <div class="nav-item-left">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span>Stock</span>
+            </div>
+            <span class="nav-badge" id="navLowStockBadge">0</span>
+          </li>
+          <li class="nav-item" data-view="tickets">
+            <div class="nav-item-left">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              <span>Tickets</span>
+            </div>
+          </li>
+          <li class="nav-item" data-view="gastos">
+            <div class="nav-item-left">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 1v22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              <span>Gastos</span>
+            </div>
+          </li>
+          <li class="nav-item" data-view="caja">
+            <div class="nav-item-left">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+              <span>Caja</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-title">Nuevo pedido</div>
+        <div class="sidebar-card-desc">Cargá una venta y el stock se descuenta automáticamente.</div>
+        <button class="sidebar-card-btn" id="quickOrderBtn">+ Crear pedido</button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="search-box">
+          <svg width="16" height="16" fill="none" stroke="#9ca3af" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="Buscar producto, cliente o #ticket..." />
+        </div>
+        <div class="topbar-right">
+          <div id="syncStatus" class="sync-status">Conectando…</div>
+          <div class="user-profile">
+            <div class="avatar">AD</div>
+            <div class="user-info">
+              <span class="user-name" id="userName">admin</span>
+              <span class="user-email">Versi?n demo</span>
+            </div>
+          </div>
+          <button class="btn btn-sm" id="changePassBtn" title="Cambiar contraseña">Clave</button>
+          <button class="btn btn-sm" id="logoutBtn">Salir</button>
+        </div>
+      </header>
+
+      <div id="demoBanner" class="demo-banner hidden">
+    <span><strong>MODO DEMO</strong> ? datos de ejemplo, no se guarda informaci?n real.</span>
+    <button class="btn btn-sm demo-reset-btn" id="resetDemoBtn" type="button">Restablecer demo</button>
+  </div>
+
+      <main class="content">
+        <!-- RESUMEN -->
+        <section id="view-resumen" class="view-section active">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Resumen general</h1>
+              <p class="page-subtitle">Métricas de la semana, productos más vendidos y alertas de stock.</p>
+            </div>
+            <button class="btn btn-sm" id="exportSummaryBtn">Exportar CSV</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card dark">
+              <div class="kpi-top">
+                <span class="kpi-label">Ticket promedio</span>
+                <div class="kpi-icon">$</div>
+              </div>
+              <div class="kpi-value" id="kpiAvgTicket">$0</div>
+              <div class="kpi-trend" id="kpiAvgTicketMeta">Semana actual</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Ventas de la semana</span>
+                <div class="kpi-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+              </div>
+              <div class="kpi-value" id="kpiWeeklyRevenue">$0</div>
+              <div class="kpi-trend" id="kpiWeeklyRevenueMeta"><span class="trend-neutral">—</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Tickets emitidos</span>
+                <div class="kpi-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+              </div>
+              <div class="kpi-value" id="kpiTotalTickets">0</div>
+              <div class="kpi-trend" id="kpiTotalTicketsMeta"><span class="trend-neutral">—</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-top">
+                <span class="kpi-label">Margen de la semana</span>
+                <div class="kpi-icon">%</div>
+              </div>
+              <div class="kpi-value" id="kpiWeeklyMargin">$0</div>
+              <div class="kpi-trend" id="kpiWeeklyMarginMeta"><span class="trend-neutral">—</span></div>
+            </div>
+          </div>
+
+          <div class="dashboard-middle-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Evolución de ventas semanales</h2>
+                <div class="chart-legend">
+                  <span><i class="legend-dot" style="background:#141416"></i>Ingresos</span>
+                  <span><i class="legend-dot" style="background:#6366f1"></i>Pedidos</span>
+                </div>
+              </div>
+              <div id="salesChart" class="chart-wrap"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Top 5 más vendidos (semana)</h2>
+                <button class="panel-link" data-go="stock">Ver stock</button>
+              </div>
+              <div class="item-list" id="topProductsList"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-middle-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Productos con bajo stock</h2>
+                <button class="panel-link" data-go="stock">Gestionar inventario</button>
+              </div>
+              <div class="item-list" id="lowStockList"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Últimos tickets</h2>
+                <button class="panel-link" data-go="tickets">Ver historial</button>
+              </div>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>Ticket</th><th>Cliente</th><th>Total</th><th>Estado</th></tr></thead>
+                  <tbody id="recentTicketsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PEDIDOS -->
+        <section id="view-pedidos" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Generar nuevo pedido</h1>
+              <p class="page-subtitle">Seleccioná productos, cargá el cliente y generá el ticket.</p>
+            </div>
+          </div>
+          <div class="order-builder-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Catálogo disponible</h2>
+                <input type="text" class="input" style="max-width:220px;" id="catalogSearch" placeholder="Filtrar producto..." />
+              </div>
+              <div class="product-catalog-grid" id="orderCatalogGrid"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">Detalle del pedido</h2>
+                <button class="btn btn-sm" id="clearCartBtn">Vaciar</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Cliente</label>
+                <input type="text" id="orderCustomerInput" class="input" value="Consumidor Final" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Método de pago</label>
+                <select id="orderPaymentSelect" class="select">
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Transferencia">Transferencia</option>
+                  <option value="MercadoPago">MercadoPago</option>
+                  <option value="Tarjeta">Tarjeta</option>
+                </select>
+              </div>
+              <div class="cart-label">Ítems seleccionados</div>
+              <div id="orderCartList"></div>
+              <div class="order-summary-totals">
+                <div class="total-row"><span>Subtotal</span><span id="orderSubtotal">$0</span></div>
+                <div class="total-row grand"><span>Total a cobrar</span><span id="orderTotal">$0</span></div>
+              </div>
+              <button class="btn btn-primary btn-block" id="submitOrderBtn" style="margin-top:18px; padding:12px;">Confirmar pedido y generar ticket</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STOCK -->
+        <section id="view-stock" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Control de stock</h1>
+              <p class="page-subtitle">Existencias, costos, precios y margen interno.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn" id="btnFilterLowStock">Solo bajo stock</button>
+              <button class="btn btn-primary" id="btnNewProduct">+ Nuevo producto</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>SKU</th><th>Producto</th><th>Categoría</th><th>Costo</th><th>Venta</th><th>Margen</th><th>Stock</th><th>Estado</th><th style="text-align:right;">Ajuste</th>
+                  </tr>
+                </thead>
+                <tbody id="stockTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- TICKETS -->
+        <section id="view-tickets" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Historial de tickets</h1>
+              <p class="page-subtitle">Ventas realizadas, detalle y anulaciones.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <select class="select" style="width:180px;" id="ticketsPaymentFilter">
+                <option value="ALL">Todos los pagos</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="MercadoPago">MercadoPago</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Tarjeta">Tarjeta</option>
+              </select>
+              <button class="btn btn-sm" id="exportTicketsBtn">Exportar CSV</button>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr><th>N° Ticket</th><th>Fecha y hora</th><th>Cliente</th><th>Ítems</th><th>Pago</th><th>Total</th><th>Estado</th><th>Detalle</th></tr>
+                </thead>
+                <tbody id="ticketsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- GASTOS -->
+        <section id="view-gastos" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Gastos</h1>
+              <p class="page-subtitle">Registr? gastos y control? si afectan la caja.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="gastoFilterDate" class="input" style="width:auto;" />
+              <select id="gastoFilterCategoria" class="select" style="width:180px;">
+                <option value="ALL">Todas las categorías</option>
+                <option>Mercadería</option><option>Bebidas</option><option>Limpieza</option><option>Sueldos</option><option>Servicios</option><option>Mantenimiento</option><option>Otros</option>
+              </select>
+              <button class="btn btn-primary" id="btnNewGasto">+ Nuevo gasto</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+            <div class="kpi-card dark"><div class="kpi-top"><span class="kpi-label">Gastos del día</span></div><div class="kpi-value" id="gastoDayTotal">$0</div><div class="kpi-trend" id="gastoDayCount">0 registros</div></div>
+            <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Afectan caja</span></div><div class="kpi-value" id="gastoDayCaja">$0</div><div class="kpi-trend">Descuenta arqueo</div></div>
+            <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">A cuenta / no caja</span></div><div class="kpi-value" id="gastoDayNoCaja">$0</div><div class="kpi-trend">Solo registro</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Fecha</th><th>Categoría</th><th>Descripción</th><th>Medio</th><th>Monto</th><th>Caja</th><th>Comprobante/Nota</th><th>Estado</th><th></th></tr></thead>
+                <tbody id="gastosTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CAJA -->
+        <section id="view-caja" class="view-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Cierre de caja</h1>
+              <p class="page-subtitle">Totales por medio de pago y arqueo diario.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+              <input type="date" id="cajaDate" class="input" style="width:auto;" />
+              <select id="cajaMethodFilter" class="select" style="width:180px;">
+                <option value="ALL">Todos los pagos</option>
+                <option value="Efectivo">Efectivo</option>
+                <option value="MercadoPago">MercadoPago</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Tarjeta">Tarjeta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-4">
+            <div class="kpi-card dark"><div class="kpi-top"><span class="kpi-label">Ventas del día</span></div><div class="kpi-value" id="cajaTotal">$0</div><div class="kpi-trend" id="cajaTickets">0 tickets</div></div>
+            <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Efectivo (ventas)</span></div><div class="kpi-value" id="cajaEfectivo">$0</div><div class="kpi-trend">Ventas en efectivo</div></div>
+            <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">MercadoPago (ventas)</span></div><div class="kpi-value" id="cajaMp">$0</div><div class="kpi-trend">Ventas por MP</div></div>
+            <div class="kpi-card"><div class="kpi-top"><span class="kpi-label">Margen del día</span></div><div class="kpi-value" id="cajaMargen">$0</div><div class="kpi-trend" id="cajaOtros">Transf. $0 · Tarjeta $0</div></div>
+          </div>
+          <div class="form-note" id="cajaGastosInfo" style="margin:-8px 0 16px; font-size:13px;"></div>
+
+          <div class="dashboard-middle-grid">
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Arqueo</h2></div>
+              <div class="arqueo-grid">
+                <div class="form-group">
+                  <label class="form-label">Efectivo contado en caja</label>
+                  <input type="number" id="cajaEfectivoContado" class="input" min="0" step="1" placeholder="0" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Diferencia efectivo</label>
+                  <div id="cajaDifEfectivo" class="diff-box">$0</div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">MercadoPago informado</label>
+                  <input type="number" id="cajaMpContado" class="input" min="0" step="1" placeholder="0" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Diferencia MercadoPago</label>
+                  <div id="cajaDifMp" class="diff-box">$0</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Observaciones</label>
+                <input type="text" id="cajaObs" class="input" placeholder="Ej: faltó cambio, propina, etc." />
+              </div>
+              <button class="btn btn-primary" id="saveCierreBtn">Guardar cierre del día</button>
+              <div id="cierreWarn" class="form-note"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header"><h2 class="panel-title">Tickets del día</h2></div>
+              <div class="table-wrapper">
+                <table>
+                  <thead><tr><th>Hora</th><th>Ticket</th><th>Pago</th><th>Total</th><th>Estado</th></tr></thead>
+                  <tbody id="cajaTicketsTable"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="margin-top:18px;">
+            <div class="panel-header">
+              <h2 class="panel-title">Historial de cierres</h2>
+              <button class="btn btn-sm" id="exportCierresBtn">Exportar CSV</button>
+            </div>
+            <div class="table-wrapper">
+              <table>
+                <thead><tr><th>Fecha</th><th>Hora</th><th>Tickets</th><th>Total</th><th>Efectivo</th><th>Dif. Ef.</th><th>MP</th><th>Dif. MP</th><th>Obs.</th></tr></thead>
+                <tbody id="cierresTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVO PRODUCTO -->
+  <div class="modal-backdrop" id="newProductModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 class="panel-title">Agregar producto</h3>
+        <button class="btn btn-sm" data-close="newProductModal">✕</button>
+      </div>
+      <div class="form-group"><label class="form-label">Nombre</label><input type="text" id="npName" class="input" placeholder="Ej: Hamburguesa" /></div>
+      <div class="form-group"><label class="form-label">Categoría</label><input type="text" id="npCategory" class="input" placeholder="Ej: Golosinas" list="categoryList" /><datalist id="categoryList"></datalist></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="form-group"><label class="form-label">Costo ($)</label><input type="number" id="npCost" class="input" min="0" /></div>
+        <div class="form-group"><label class="form-label">Precio venta ($)</label><input type="number" id="npPrice" class="input" min="0" /></div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="form-group"><label class="form-label">Stock inicial</label><input type="number" id="npStock" class="input" min="0" value="50" /></div>
+        <div class="form-group"><label class="form-label">Stock mínimo</label><input type="number" id="npMinStock" class="input" min="0" value="10" /></div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button class="btn" data-close="newProductModal">Cancelar</button>
+        <button class="btn btn-primary" id="saveProductBtn">Guardar producto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CAMBIAR CONTRASEÑA -->
+  <div class="modal-backdrop" id="changePassModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 class="panel-title">Cambiar contraseña</h3>
+        <button class="btn btn-sm" data-close="changePassModal">✕</button>
+      </div>
+      <div class="form-group"><label class="form-label" for="cpCurrent">Contraseña actual</label><input type="password" id="cpCurrent" class="input" autocomplete="current-password" /></div>
+      <div class="form-group"><label class="form-label" for="cpNew">Nueva contraseña (mínimo 8 caracteres)</label><input type="password" id="cpNew" class="input" autocomplete="new-password" /></div>
+      <div class="form-group"><label class="form-label" for="cpRepeat">Repetir nueva contraseña</label><input type="password" id="cpRepeat" class="input" autocomplete="new-password" /></div>
+      <div class="form-note">Usá una contraseña que no uses en otros lados. No la compartas.</div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button class="btn" data-close="changePassModal">Cancelar</button>
+        <button class="btn btn-primary" id="savePassBtn">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL NUEVO GASTO -->
+  <div class="modal-backdrop" id="newGastoModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 class="panel-title">Registrar gasto</h3>
+        <button class="btn btn-sm" data-close="newGastoModal">✕</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="form-group"><label class="form-label">Fecha</label><input type="date" id="gFecha" class="input" /></div>
+        <div class="form-group"><label class="form-label">Categoría</label>
+          <select id="gCategoria" class="select">
+            <option>Mercadería</option><option>Bebidas</option><option>Limpieza</option><option>Sueldos</option><option>Servicios</option><option>Mantenimiento</option><option>Otros</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Descripción</label><input type="text" id="gDescripcion" class="input" placeholder="Ej: Compra de servilletas" /></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="form-group"><label class="form-label">Monto ($)</label><input type="number" id="gMonto" class="input" min="0" step="1" /></div>
+        <div class="form-group"><label class="form-label">Medio de pago</label>
+          <select id="gMedio" class="select">
+            <option value="Efectivo">Efectivo</option><option value="Transferencia">Transferencia</option><option value="MercadoPago">MercadoPago</option><option value="Tarjeta">Tarjeta</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div class="form-group"><label class="form-label">Comprobante / N°</label><input type="text" id="gComprobante" class="input" placeholder="Ej: Factura A 0001-123" /></div>
+        <div class="form-group"><label class="form-label">Impacto en caja</label>
+          <select id="gAfectaCaja" class="select">
+            <option value="SI">Afecta caja (sale del día)</option>
+            <option value="NO">A cuenta / no afecta caja</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Nota (opcional)</label><input type="text" id="gNota" class="input" placeholder="Aclaración adicional" /></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button class="btn" data-close="newGastoModal">Cancelar</button>
+        <button class="btn btn-primary" id="saveGastoBtn">Guardar gasto</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE TICKET -->
+  <div class="modal-backdrop" id="ticketDetailModal">
+    <div class="modal">
+      <div class="panel-header">
+        <h3 class="panel-title" id="tdTitle">Detalle ticket</h3>
+        <button class="btn btn-sm" data-close="ticketDetailModal">✕</button>
+      </div>
+      <div id="tdContent"></div>
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:18px; flex-wrap:wrap;">
+        <button class="btn btn-danger" id="voidTicketBtn" style="display:none;">Anular ticket</button>
+        <div style="display:flex; gap:10px; margin-left:auto;">
+          <button class="btn" id="printTicketBtn">Descargar PDF</button>
+          <button class="btn btn-primary" data-close="ticketDetailModal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
